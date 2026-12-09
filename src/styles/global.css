@@ -35,6 +35,8 @@ h2 { font-size:21px; font-weight:400; line-height:1.4; margin:0; }
 .post-list { margin-top:0; }
 .post-list li a { font-size:16px; }
 .recently-title { display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.book-group { margin:28px 0 10px; }
+.book-group:first-child { margin-top:0; }
 .book-list { margin:0; padding-left:1.2em; }
 .book-list li { margin:6px 0; }
 .book-list a { font-size:16px; color:var(--ink); }

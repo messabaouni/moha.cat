@@ -1,9 +1,15 @@
 ---
 const { posts, base, empty } = Astro.props;
+const groups = [
+  { title: 'Llegint ara', items: posts.filter((p) => p.data.status === 'llegint') },
+  { title: 'Acabats', items: posts.filter((p) => p.data.status !== 'llegint') },
+].filter((g) => g.items.length);
 ---
-{posts.length ? (
-  <ul class="book-list">
-    {posts.map((post) => (
+{groups.length ? groups.map((group) => (
+  <>
+    <h2 class="book-group">{group.title}</h2>
+    <ul class="book-list">
+    {group.items.map((post) => (
       <li>
         <a href={`/${base}/${post.id}/`}>{post.data.title}</a>
         {(post.data.year || post.data.author) && (
@@ -11,5 +17,6 @@ const { posts, base, empty } = Astro.props;
         )}
       </li>
     ))}
-  </ul>
-) : <p class="muted">{empty}</p>}
+    </ul>
+  </>
+)) : <p class="muted">{empty}</p>}

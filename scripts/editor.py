@@ -39,7 +39,7 @@ def slugify(text):
 
 def read_post(path):
     raw = path.read_text(encoding="utf-8")
-    meta = {"title": path.stem, "date": "", "description": "", "draft": False, "author": "", "year": ""}
+    meta = {"title": path.stem, "date": "", "description": "", "draft": False, "author": "", "year": "", "status": "acabat"}
     body = raw
     m = re.match(r"^---\n(.*?)\n---\n?(.*)$", raw, re.S)
     if m:
@@ -64,7 +64,7 @@ def write_post(path, meta, body):
     lines.append(f"date: {meta['date']}")
     if meta["description"]:
         lines.append(f"description: {json.dumps(meta['description'], ensure_ascii=False)}")
-    for key in ("author", "year"):
+    for key in ("author", "year", "status"):
         if meta.get(key):
             lines.append(f"{key}: {json.dumps(meta[key], ensure_ascii=False)}")
     lines.append(f"draft: {'true' if meta['draft'] else 'false'}")
@@ -265,12 +265,16 @@ def edit_page(section="escrits", slug="", msg=None, ok=True, form=None):
     elif slug:
         meta, body = read_post(find_post(section, slug))
     else:
-        meta = {"title": "", "date": date.today().isoformat(), "description": "", "draft": True, "author": "", "year": ""}
+        meta = {"title": "", "date": date.today().isoformat(), "description": "", "draft": True, "author": "", "year": "", "status": "acabat"}
         body = ""
     options = "".join(
         f'<option value="{k}"{" selected" if k == section else ""}>{v}</option>'
         for k, v in SECTIONS.items()
         if k != "miscellania"
+    )
+    status_options = "".join(
+        f'<option value="{k}"{" selected" if k == meta.get("status", "acabat") else ""}>{v}</option>'
+        for k, v in (("llegint", "Llegint ara"), ("acabat", "Acabat"))
     )
     lock = " disabled" if slug else ""
     hidden = f'<input type="hidden" name="section" value="{section}">' if slug else ""
@@ -284,6 +288,7 @@ def edit_page(section="escrits", slug="", msg=None, ok=True, form=None):
 <label>Descripció (opcional)</label><input type="text" name="description" value="{e(meta['description'])}">
 <div id="book-fields"{" hidden" if section != "lectures" else ""}>
 <label for="author">Autor (opcional)</label><input type="text" id="author" name="author" value="{e(meta.get('author', ''))}">
+<label for="status">Estat</label><select id="status" name="status">{status_options}</select>
 <label for="year">Any de publicació (opcional)</label><input type="text" id="year" name="year" value="{e(meta.get('year', ''))}" inputmode="numeric">
 </div>
 <label><input type="checkbox" name="draft"{" checked" if meta['draft'] else ""}> Esborrany (només al teu ordinador, no es puja a GitHub)</label>
@@ -381,6 +386,7 @@ class Handler(BaseHTTPRequestHandler):
         if section == "lectures":
             meta["author"] = form.get("author", "").strip()
             meta["year"] = form.get("year", "").strip()
+            meta["status"] = "llegint" if form.get("status") == "llegint" else "acabat"
         body = form.get("body", "")
         try:
             if not title or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", meta["date"]):

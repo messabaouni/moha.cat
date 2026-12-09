@@ -51,10 +51,10 @@ class BookCoverTests(unittest.TestCase):
         )
 
     def test_save_book_fields(self):
-        status, _ = self.save(author="L'autora", year="1999", draft="on")
+        status, _ = self.save(author="L'autora", year="1999", status="llegint", draft="on")
         self.assertEqual(status, 200)
         meta, _ = editor.read_post(editor.DRAFTS / "lectures" / "un-llibre.md")
-        self.assertEqual((meta["author"], meta["year"]), ("L'autora", "1999"))
+        self.assertEqual((meta["author"], meta["year"], meta["status"]), ("L'autora", "1999", "llegint"))
         status, page = self.request("GET", "/edit?section=lectures&slug=un-llibre")
         self.assertIn("L&#x27;autora", page)
         self.assertIn('value="1999"', page)
