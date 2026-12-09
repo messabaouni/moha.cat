@@ -5,3 +5,5 @@ dist
 
 # Esborranys locals (no es publiquen)
 drafts/
+
+__pycache__/
