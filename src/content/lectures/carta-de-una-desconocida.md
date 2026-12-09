@@ -7,6 +7,4 @@ status: "llegint"
 draft: false
 ---
 
-**Autor:** Stefan Zweig
-
 ## Notes de lectura

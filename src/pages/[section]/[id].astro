@@ -17,12 +17,14 @@ const { section } = Astro.params;
 const { post } = Astro.props;
 const info = sections[section];
 const { Content } = await render(post);
+const byline = section === 'lectures' ? [post.data.author, post.data.year].filter(Boolean).join(', ') : '';
 ---
 <MainLayout title={`${post.data.title} — ${info.name}`} description={post.data.description ?? post.data.title}>
   <article class="article">
     <a class="back-link" href={`/${section}/`}>← {info.backLabel}</a>
     <p class="eyebrow">{formatDate(post.data.date)}</p>
     <h1>{post.data.title}</h1>
+    {byline && <p class="article-byline">{byline}</p>}
     {post.data.description && <p class="lead article-lead">{post.data.description}</p>}
     <div class="prose"><Content /></div>
   </article>

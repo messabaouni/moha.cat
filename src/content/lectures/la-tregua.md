@@ -7,8 +7,6 @@ description: "Fitxa de lectura del llibre de Mario Benedetti."
 draft: false
 ---
 
-**Autor:** Mario Benedetti
-
 ## Notes de lectura
 
 Afegeix aquí les teves notes sobre el llibre.

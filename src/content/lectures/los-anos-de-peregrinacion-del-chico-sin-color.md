@@ -7,8 +7,6 @@ description: "Fitxa de lectura del llibre de Haruki Murakami."
 draft: false
 ---
 
-**Autor:** Haruki Murakami
-
 ## Notes de lectura
 
 Afegeix aquí les teves notes sobre el llibre.
