@@ -17,7 +17,7 @@ const lectures = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/lectures' }),
   schema: schema.extend({
     author: z.string().optional(),
-    cover: z.string().optional(),
+    year: z.coerce.number().int().optional(),
   }),
 });
 

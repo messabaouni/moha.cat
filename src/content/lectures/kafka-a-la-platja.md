@@ -1,5 +1,7 @@
 ---
 title: "Kafka a la platja"
+author: "Haruki Murakami"
+year: 2002
 date: 2026-11-14
 draft: false
 ---

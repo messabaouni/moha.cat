@@ -46,9 +46,9 @@ draft: false
 Comença a escriure aquí...
 ```
 
-Les lectures es mostren com a portades clicables que obren la fitxa del llibre. A `src/content/lectures/`, pots afegir `author` i `cover` al front matter; `cover` ha de ser la ruta d'una imatge des de `public/` (per exemple, `/images/portada.jpg`). Si no hi ha imatge, es mostra una portada tipogràfica amb el títol i l'autor.
+Les lectures es mostren com una llista amb el títol, l'any de publicació i l'autor. A `src/content/lectures/`, pots afegir `author` i `year` al front matter.
 
-Des de l'editor, selecciona **Lectures** i tria una imatge a **Selecciona una imatge de portada**. Quan s'hagi pujat, desa la lectura. També pots editar o esborrar la ruta de la portada i indicar l'autor.
+Des de l'editor, selecciona **Lectures** per indicar l'autor i l'any de publicació.
 
 Per deixar un article sense publicar, desa'l a `drafts/<secció>/` (carpeta ignorada per git, només al teu ordinador). Quan estigui a punt, mou-lo a `src/content/<secció>/`. L'editor local ho fa automàticament amb la casella «Esborrany».
 

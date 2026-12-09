@@ -50,48 +50,27 @@ class BookCoverTests(unittest.TestCase):
             {"Content-Type": "application/x-www-form-urlencoded"},
         )
 
-    def test_upload_and_save_edit_remove_cover(self):
-        multipart = (
-            b'--boundary\r\nContent-Disposition: form-data; name="image"; '
-            b'filename="Portada.png"\r\nContent-Type: image/png\r\n\r\n'
-            b'image bytes\r\n--boundary--\r\n'
-        )
-        status, cover = self.request(
-            "POST", "/upload", multipart,
-            {"Content-Type": "multipart/form-data; boundary=boundary"},
-        )
-        self.assertEqual((status, cover), (200, "/images/portada.png"))
-        self.assertEqual((editor.IMAGES / "portada.png").read_bytes(), b"image bytes")
-
-        status, _ = self.save(author="L'autora", cover=cover, draft="on")
+    def test_save_book_fields(self):
+        status, _ = self.save(author="L'autora", year="1999", draft="on")
         self.assertEqual(status, 200)
-        path = editor.DRAFTS / "lectures" / "un-llibre.md"
-        meta, _ = editor.read_post(path)
-        self.assertEqual((meta["author"], meta["cover"]), ("L'autora", cover))
+        meta, _ = editor.read_post(editor.DRAFTS / "lectures" / "un-llibre.md")
+        self.assertEqual((meta["author"], meta["year"]), ("L'autora", "1999"))
         status, page = self.request("GET", "/edit?section=lectures&slug=un-llibre")
-        self.assertEqual(status, 200)
-        self.assertIn('value="/images/portada.png"', page)
         self.assertIn("L&#x27;autora", page)
-
-        status, _ = self.save(slug="un-llibre", author="L'autora", cover="")
-        self.assertEqual(status, 200)
-        published = editor.CONTENT / "lectures" / "un-llibre.md"
-        meta, _ = editor.read_post(published)
-        self.assertEqual((meta["author"], meta["cover"]), ("L'autora", ""))
-        self.assertFalse(path.exists())
+        self.assertIn('value="1999"', page)
 
     def test_validation_retains_book_fields(self):
-        status, page = self.save(date="incorrecta", author="Autora", cover="/images/cover.jpg")
+        status, page = self.save(date="incorrecta", author="Autora", year="1999")
         self.assertEqual(status, 400)
         self.assertIn('value="Autora"', page)
-        self.assertIn('value="/images/cover.jpg"', page)
+        self.assertIn('value="1999"', page)
 
     def test_non_books_do_not_save_book_fields(self):
-        status, _ = self.save(section="escrits", author="Autora", cover="/images/cover.jpg")
+        status, _ = self.save(section="escrits", author="Autora", year="1999")
         self.assertEqual(status, 200)
         contents = (editor.CONTENT / "escrits" / "un-llibre.md").read_text()
         self.assertNotIn("author:", contents)
-        self.assertNotIn("cover:", contents)
+        self.assertNotIn("year:", contents)
 
     def test_unsupported_upload_is_rejected(self):
         multipart = (
