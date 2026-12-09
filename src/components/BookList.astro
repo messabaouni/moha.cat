@@ -7,9 +7,7 @@ const { posts, base, empty } = Astro.props;
       <li>
         <a href={`/${base}/${post.id}/`}>{post.data.title}</a>
         {(post.data.year || post.data.author) && (
-          <span class="book-info">
-            {[post.data.year, post.data.author].filter(Boolean).join(' · ')}
-          </span>
+          <span class="book-info">({[post.data.year, post.data.author].filter(Boolean).join(', ')})</span>
         )}
       </li>
     ))}
