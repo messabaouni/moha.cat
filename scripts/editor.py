@@ -37,9 +37,13 @@ def slugify(text):
     return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-") or "sense-titol"
 
 
+def default_meta(**overrides):
+    return {"title": "", "date": "", "description": "", "draft": False, "author": "", "year": "", "status": "acabat", **overrides}
+
+
 def read_post(path):
     raw = path.read_text(encoding="utf-8")
-    meta = {"title": path.stem, "date": "", "description": "", "draft": False, "author": "", "year": "", "status": "acabat"}
+    meta = default_meta(title=path.stem)
     body = raw
     m = re.match(r"^---\n(.*?)\n---\n?(.*)$", raw, re.S)
     if m:
@@ -108,8 +112,7 @@ def git(*args):
 
 def publish(message):
     git("add", "src/content", "public/images")
-    code, out = git("diff", "--cached", "--quiet")
-    if code == 0:
+    if git("diff", "--cached", "--quiet")[0] == 0:
         return True, "No hi ha canvis per publicar."
     log = []
     for args in (
@@ -265,7 +268,7 @@ def edit_page(section="escrits", slug="", msg=None, ok=True, form=None):
     elif slug:
         meta, body = read_post(find_post(section, slug))
     else:
-        meta = {"title": "", "date": date.today().isoformat(), "description": "", "draft": True, "author": "", "year": "", "status": "acabat"}
+        meta = default_meta(date=date.today().isoformat(), draft=True)
         body = ""
     options = "".join(
         f'<option value="{k}"{" selected" if k == section else ""}>{v}</option>'
@@ -303,17 +306,7 @@ const sectionSelect = document.querySelector('select[name="section"]');
 sectionSelect.addEventListener('change', () => {{
   document.getElementById('book-fields').hidden = sectionSelect.value !== 'lectures';
 }});
-document.getElementById('img').addEventListener('change', async (ev) => {{
-  const file = ev.target.files[0]; if (!file) return;
-  const fd = new FormData(); fd.append('image', file);
-  const r = await fetch('/upload', {{method: 'POST', body: fd}});
-  const t = document.getElementById('body'), msg = document.getElementById('imgmsg');
-  if (!r.ok) {{ msg.textContent = await r.text(); return; }}
-  const md = '\\n![Descripció](' + (await r.text()) + ')\\n';
-  t.setRangeText(md, t.selectionStart, t.selectionEnd, 'end'); t.focus();
-  msg.textContent = 'Imatge afegida. Edita la descripció.'; ev.target.value = '';
-}});
-</script>"""
+</script>{UPLOAD_JS}"""
     return page("Edita", body_html, msg, ok)
 
 

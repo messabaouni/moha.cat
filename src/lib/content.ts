@@ -16,7 +16,7 @@ export const sections = {
   lectures: {
     collection: 'lectures',
     name: 'Lectures',
-    listLabel: "Llista de lectures",
+    listLabel: 'Llista de lectures',
     lead: 'Llibres llegits, llibres pendents i algunes notes al marge.',
     description: 'Llibres i notes de lectura.',
     backLabel: 'Totes les lectures',
@@ -25,7 +25,7 @@ export const sections = {
   projectes: {
     collection: 'projectes',
     name: 'Projectes',
-    listLabel: "Llista de projectes",
+    listLabel: 'Llista de projectes',
     lead: 'Projectes, experiments i coses que vaig construint.',
     description: 'Projectes personals i professionals.',
     backLabel: 'Tots els projectes',
@@ -35,7 +35,6 @@ export const sections = {
     collection: 'miscellania',
     name: 'Miscel·lània',
     listLabel: 'Llista de miscel·lània',
-    feed: true,
     lead: 'Pensaments breus, fotografies, música que escolto i enllaços.',
     description: 'Fotografia i música de Moha.',
     backLabel: 'Tota la miscel·lània',
@@ -57,6 +56,9 @@ export async function getPublished(section: SectionKey) {
   return posts.sort(byDateDesc);
 }
 
+const part = (date: Date, options: Intl.DateTimeFormatOptions) =>
+  date.toLocaleString('ca-ES', { ...options, timeZone: 'Europe/Madrid' });
+
 // «10 de desembre del 2026»
 export const formatLongDate = (date: Date) =>
   part(date, { day: 'numeric', month: 'long', year: 'numeric' });
@@ -71,9 +73,6 @@ export const excerpt = (text = '', max = 70) => {
   const cutoff = plain.lastIndexOf(' ', max);
   return `${plain.slice(0, cutoff > 0 ? cutoff : max).trimEnd()}…`;
 };
-
-const part = (date: Date, options: Intl.DateTimeFormatOptions) =>
-  date.toLocaleString('ca-ES', { ...options, timeZone: 'Europe/Madrid' });
 
 export const dateParts = (date: Date) => ({
   day: part(date, { day: 'numeric' }),
