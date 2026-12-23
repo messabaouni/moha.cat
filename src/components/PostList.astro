@@ -1,17 +1,17 @@
 ---
-import { formatDate } from '../lib/content';
+import ShortDate from './ShortDate.astro';
 
-const { posts, base, empty } = Astro.props;
+const { posts, base, empty, showDate = true } = Astro.props;
 ---
 {posts.length ? (
-  <ul class="post-list">
+  <ul class="list">
     {posts.map((post) => (
       <li>
-        <div>
-          <a href={`/${base}/${post.id}/`}>{post.data.title}</a>
-          {post.data.description && <p class="post-description">{post.data.description}</p>}
+        <div class="list-main">
+          <a class="text-link" href={`/${base}/${post.id}/`}>{post.data.title}</a>
+          {post.data.description && <p class="list-desc">{post.data.description}</p>}
         </div>
-        <time>{formatDate(post.data.date, 'short')}</time>
+        {showDate && <ShortDate date={post.data.date} />}
       </li>
     ))}
   </ul>

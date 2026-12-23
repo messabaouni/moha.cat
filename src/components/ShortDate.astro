@@ -1,0 +1,9 @@
+---
+import { dateParts } from '../lib/content';
+
+const { date } = Astro.props as { date: Date };
+const { day, month, year } = dateParts(date);
+// Monospaced font + padding keeps day, month and year in fixed columns.
+const label = `${day.padStart(2, '\u00a0')} ${month.padEnd(5, '\u00a0')} ${year}`;
+---
+<time class="date" datetime={date.toISOString()}>{label}</time>

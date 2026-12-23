@@ -1,42 +1,41 @@
 ---
 import MainLayout from '../layouts/MainLayout.astro';
 import About from '../components/About.astro';
-import { sections, sectionKeys, isFeed, getPublished, byDateDesc, formatDate, excerpt } from '../lib/content';
+import ShortDate from '../components/ShortDate.astro';
+import { sections, sectionKeys, isFeed, getPublished, byDateDesc, excerpt } from '../lib/content';
 
-const actualitzacions = (
+const latest = (
   await Promise.all(
-    sectionKeys.map(async (ruta) =>
-      (await getPublished(ruta)).map((item) => ({
+    sectionKeys.map(async (key) =>
+      (await getPublished(key)).map((item) => ({
         ...item,
-        seccio: sections[ruta].name,
-        title: item.data.title ?? excerpt(item.body),
-        href: isFeed(ruta) ? `/${ruta}/#${item.id}` : `/${ruta}/${item.id}/`,
+        key,
+        title: item.data.title ?? (excerpt(item.body, 80) || 'Nota breu'),
+        href: isFeed(key) ? `/${key}/#${item.id}` : `/${key}/${item.id}/`,
       })),
     ),
   )
 )
   .flat()
   .sort((a, b) => byDateDesc(a, b) || a.title.localeCompare(b.title, 'ca'))
-  .slice(0, 5);
+  .slice(0, 8);
 ---
 <MainLayout title="Moha" description="Dades, lectures i escrits de Moha, a Barcelona.">
-  <section class="intro">
-    <h1>Hola, soc en <em>Moha</em>.</h1>
-    <p class="lead">M'interessen els llibres, la música, la història, les llengües i les petites coses de la vida quotidiana. 
-    Treballo amb dades i tecnologia, però també m'agrada llegir, escriure i aprendre coses noves. 
-    Aquest espai recull algunes d'aquestes inquietuds, projectes i pensaments.</p>
-  </section>
+  <h1>moha<span class="accent">.cat</span></h1>
+  <About />
 
-<About />
-
-  <section class="section">
-    <div class="section-heading"><h2>Recentment</h2></div>
-    <div class="section-body">
-      {actualitzacions.length > 0 ? (
-        <ul class="post-list recently-list">
-          {actualitzacions.map((item) => <li><a class="recently-title" href={item.href}>{item.title}</a><span>{item.seccio}</span><time>{formatDate(item.data.date)}</time></li>)}
-        </ul>
-      ) : <p class="muted">Les últimes publicacions apareixeran aquí.</p>}
-    </div>
+  <section>
+    <h2>Últimament</h2>
+    {latest.length > 0 ? (
+      <ul class="list latest">
+        {latest.map((item) => (
+          <li>
+            <ShortDate date={item.data.date} />
+            <a class="text-link latest-title" href={item.href}>{item.title}</a>
+            <a class="meta" href={`/${item.key}/`}>{sections[item.key].name}</a>
+          </li>
+        ))}
+      </ul>
+    ) : <p class="muted">Les últimes publicacions apareixeran aquí.</p>}
   </section>
 </MainLayout>

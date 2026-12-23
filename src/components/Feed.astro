@@ -11,7 +11,7 @@ const entries = await Promise.all(
   <div class="feed">
     {entries.map(({ post, Content }) => (
       <article class="note" id={post.id}>
-        <a class="note-date" href={`#${post.id}`}><time>{formatDateTime(post.data.date)}</time></a>
+        <a class="date" href={`#${post.id}`}><time datetime={post.data.date.toISOString()}>{formatDateTime(post.data.date)}</time></a>
         <div class="prose"><Content /></div>
       </article>
     ))}

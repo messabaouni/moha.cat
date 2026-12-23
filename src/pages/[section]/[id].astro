@@ -1,7 +1,7 @@
 ---
 import MainLayout from '../../layouts/MainLayout.astro';
 import { render } from 'astro:content';
-import { sections, sectionKeys, isFeed, getPublished, formatDate } from '../../lib/content';
+import { sections, sectionKeys, isFeed, getPublished, formatLongDate } from '../../lib/content';
 
 export async function getStaticPaths() {
   const paths = await Promise.all(
@@ -20,12 +20,14 @@ const { Content } = await render(post);
 const byline = section === 'lectures' ? [post.data.author, post.data.year].filter(Boolean).join(', ') : '';
 ---
 <MainLayout title={`${post.data.title} — ${info.name}`} description={post.data.description ?? post.data.title}>
-  <article class="article">
-    <a class="back-link" href={`/${section}/`}>← {info.backLabel}</a>
-    <p class="eyebrow">{formatDate(post.data.date)}</p>
+  <article>
     <h1>{post.data.title}</h1>
-    {byline && <p class="article-byline">{byline}</p>}
-    {post.data.description && <p class="lead article-lead">{post.data.description}</p>}
+    <p class="article-meta">
+      {byline && <span>{byline} · </span>}
+      <time datetime={post.data.date.toISOString()}>{formatLongDate(post.data.date)}</time>
+    </p>
+    {post.data.description && <p class="lead">{post.data.description}</p>}
     <div class="prose"><Content /></div>
+    <p class="back"><a class="text-link" href={`/${section}/`}>← {info.backLabel}</a></p>
   </article>
 </MainLayout>

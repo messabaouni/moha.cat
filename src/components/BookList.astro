@@ -6,17 +6,15 @@ const groups = [
 ].filter((g) => g.items.length);
 ---
 {groups.length ? groups.map((group) => (
-  <>
-    <h2 class="book-group">{group.title}</h2>
-    <ul class="book-list">
-    {group.items.map((post) => (
-      <li>
-        <a href={`/${base}/${post.id}/`}>{post.data.title}</a>
-        {(post.data.year || post.data.author) && (
-          <span class="book-info">({[post.data.year, post.data.author].filter(Boolean).join(', ')})</span>
-        )}
-      </li>
-    ))}
+  <section>
+    <h2>{group.title}</h2>
+    <ul class="list">
+      {group.items.map((post) => (
+        <li>
+          <a class="text-link" href={`/${base}/${post.id}/`}>{post.data.title}</a>
+          <span class="meta">{[post.data.author, post.data.year].filter(Boolean).join(', ')}</span>
+        </li>
+      ))}
     </ul>
-  </>
+  </section>
 )) : <p class="muted">{empty}</p>}

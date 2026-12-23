@@ -15,7 +15,7 @@ Web personal en català, construïda amb Astro. Els continguts s'escriuen en fit
 - `src/pages/index.astro` — pàgina d'inici.
 - `src/pages/[section]/` — llistat i pàgina de cada contingut, compartits per totes les seccions.
 - `src/lib/content.ts` — configuració de les seccions (textos, rutes) i funcions comunes.
-- `src/components/` — capçalera, peu, «Sobre mi» i llista d'entrades.
+- `src/components/` — capçalera, «Sobre mi» i llistes d'entrades.
 - `src/layouts/MainLayout.astro` — plantilla base de les pàgines.
 - `scripts/editor.py` — editor local (vegeu a sota).
 

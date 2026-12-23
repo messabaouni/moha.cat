@@ -8,7 +8,6 @@ export const sections = {
     collection: 'escrits',
     name: 'Escrits',
     listLabel: "Llista d'escrits",
-    eyebrow: 'ARXIU',
     lead: 'Anècdotes, records, costums, llocs i preguntes que no sempre tenen resposta.',
     description: 'Assajos, apunts i relats.',
     backLabel: 'Tots els escrits',
@@ -18,7 +17,6 @@ export const sections = {
     collection: 'lectures',
     name: 'Lectures',
     listLabel: "Llista de lectures",
-    eyebrow: 'LLIBRES I IDEES',
     lead: 'Llibres llegits, llibres pendents i algunes notes al marge.',
     description: 'Llibres i notes de lectura.',
     backLabel: 'Totes les lectures',
@@ -28,7 +26,6 @@ export const sections = {
     collection: 'projectes',
     name: 'Projectes',
     listLabel: "Llista de projectes",
-    eyebrow: 'FEINA I CURIOSITAT',
     lead: 'Projectes, experiments i coses que vaig construint.',
     description: 'Projectes personals i professionals.',
     backLabel: 'Tots els projectes',
@@ -38,7 +35,6 @@ export const sections = {
     collection: 'miscellania',
     name: 'Miscel·lània',
     listLabel: 'Llista de miscel·lània',
-    eyebrow: 'DE TOT UN POC',
     feed: true,
     lead: 'Pensaments breus, fotografies, música que escolto i enllaços.',
     description: 'Fotografia i música de Moha.',
@@ -61,16 +57,27 @@ export async function getPublished(section: SectionKey) {
   return posts.sort(byDateDesc);
 }
 
+// «10 de desembre del 2026»
+export const formatLongDate = (date: Date) =>
+  part(date, { day: 'numeric', month: 'long', year: 'numeric' });
+
 export const formatDateTime = (date: Date) =>
-  date.toLocaleString('ca-ES', {
-    day: 'numeric', month: 'short', year: 'numeric',
-    hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Madrid',
-  });
+  `${formatLongDate(date)}, ${part(date, { hour: '2-digit', minute: '2-digit' })}`;
 
 export const excerpt = (text = '', max = 70) => {
-  const plain = text.replace(/!\[[^\]]*\]\([^)]*\)/g, '').replace(/[#*_>`\[\]]/g, '').replace(/\s+/g, ' ').trim();
-  return plain.length > max ? `${plain.slice(0, max).trimEnd()}…` : plain || 'Nota';
+  const plain = text.replace(/!\[[^\]]*\]\([^)]*\)/g, '').replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+    .replace(/[#*_>`]/g, '').replace(/\s+/g, ' ').trim();
+  if (plain.length <= max) return plain;
+  const cutoff = plain.lastIndexOf(' ', max);
+  return `${plain.slice(0, cutoff > 0 ? cutoff : max).trimEnd()}…`;
 };
 
-export const formatDate = (date: Date, month: 'long' | 'short' = 'long') =>
-  date.toLocaleDateString('ca-ES', { day: 'numeric', month, year: 'numeric' });
+const part = (date: Date, options: Intl.DateTimeFormatOptions) =>
+  date.toLocaleString('ca-ES', { ...options, timeZone: 'Europe/Madrid' });
+
+export const dateParts = (date: Date) => ({
+  day: part(date, { day: 'numeric' }),
+  month: part(date, { month: 'short' }),
+  year: part(date, { year: 'numeric' }),
+});
+
