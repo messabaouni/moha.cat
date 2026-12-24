@@ -7,4 +7,4 @@ status: "llegint"
 draft: false
 ---
 
-## Notes de lectura
+
