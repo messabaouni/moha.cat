@@ -1,10 +1,10 @@
 ---
-title: "Botchan"
+title: "Kafka en la orilla"
 date: 2026-12-09
-author: "Natsume Sōseki"
-year: "1906"
+author: "Haruki Murakami"
+year: "2002"
 status: "llegint"
 draft: false
 ---
 
-## Notes de lectura
+Llegint-ho lentament.
