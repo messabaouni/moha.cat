@@ -172,5 +172,6 @@ article .lead { margin-top: 16px; }
 }
 
 .prose .cover { margin: 0 0 1.5em; }
-.prose .cover img { margin: 0; aspect-ratio: 3 / 2; object-fit: cover; }
+.prose .cover img { width: 100%; margin: 0; }
+.prose > .cover:first-child img { aspect-ratio: 3 / 2; object-fit: cover; }
 .prose .cover figcaption { margin-top: 6px; font-size: .75rem; color: var(--faint); }

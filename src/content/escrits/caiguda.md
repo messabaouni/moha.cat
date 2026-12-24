@@ -4,10 +4,7 @@ date: 2026-12-24
 draft: false
 ---
 
-<figure class="cover">
-  <img src="/images/la-caida-de-icaro.jpg" alt="La caiguda d'Ícar (1638) — Jacob Peeter Gowy">
-  <figcaption>La caiguda d'Ícar (1638) — Jacob Peeter Gowy</figcaption>
-</figure>
+![La caiguda d'Ícar (1638) — Jacob Peeter Gowy](/images/la-caida-de-icaro.jpg)
 
 Els mars han començat a escopir les onades que auguren el fred hivernal. L'estació s'acosta, queden dues parades. Feia dies que esperava aquest moment. La preparació ha estat llarga: molts mesos de converses i negociacions, reunions amb els encarregats del projecte, petits regals a funcionaris mal pagats i tota una llista de persones que vam haver d'incloure en els càlculs per a la divisió final dels beneficis. Mentre faig aquest repàs de persones i percentatges, alço el cap a tota velocitat per fer una ullada al rètol electrònic que informa quina és la següent parada. Me'n quedava només una. Em preguntava si seria capaç de tancar el contracte amb èxit, ja que darrerament (des que vaig perdre la meva antiga feina, que gaudia d'un prestigi elevat entre els meus iguals) no em prenien seriosament. La gent em mirava amb prejudicis, es preguntaven com havia ficat tant la pota i havia acabat en aquella situació. La majoria d'aquestes persones em consideren un fracassat que no ha sabut aprofitar les oportunitats que li ha brindat la vida, però que s'ho tenia merescut perquè de vegades sonava ingrat i la meva ambició no em cabia a la boca. A dir veritat, potser tenen raó aquestes veus, ja que sempre he volgut demostrar quant valia i he cregut que la millor manera de demostrar el meu valor era malbaratar els diners que guanyava en cotxes, roba de dissenyador, restaurants cars, etc. El problema més gran del meu caràcter no era aquest, sinó les mirades de menyspreu i supèrbia cap a aquells que considerava inferiors. Una vegada vaig cridar al carter que em lliurava un paquet que estava etiquetat amb el senyal de fràgil. Els veïns del replà em van observar des dels espiells i a poc a poc vaig començar a guanyar fama d'orgullós i cregut. L'assumpte es va tornar interessant per als meus veïns quan la policia va acabar fent-me fora del meu loft d'amplis finestrals per impagament de la hipoteca, ja que havia perdut tot el meu patrimoni, però aquesta és una història que explicaré més endavant.
 

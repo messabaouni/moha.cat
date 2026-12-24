@@ -165,7 +165,7 @@ def markdown_reference_html():
             ("Títols i paràgrafs", "# Títol\n## Apartat\n### Subapartat\n\nUn paràgraf.\n\nUn altre paràgraf."),
             ("Èmfasi", "**negreta** · *cursiva* · ~~ratllat~~\n`codi en línia`"),
             ("Llistes i citacions", "- Element\n- Un altre element\n\n1. Primer\n2. Segon\n\n> Una citació\n\n---"),
-            ("Enllaços i imatges", "[Text de l'enllaç](https://exemple.cat)\n![Descripció de la imatge](/images/foto.jpg)"),
+            ("Enllaços i imatges", "[Text de l'enllaç](https://exemple.cat)\n![Peu de foto](/images/foto.jpg)"),
             ("Taules", "| Columna A | Columna B |\n| --- | --- |\n| Valor | Valor |"),
             ("Caràcters literals", r"\*sense cursiva\* · \$ · \#"),
         ]),
@@ -235,9 +235,9 @@ document.getElementById('img').addEventListener('change', async (ev) => {
   const r = await fetch('/upload', {method: 'POST', body: fd});
   const t = document.getElementById('body'), msg = document.getElementById('imgmsg');
   if (!r.ok) { msg.textContent = await r.text(); return; }
-  const md = '\\n![Descripció](' + (await r.text()) + ')\\n';
+  const md = '\\n![Peu de foto](' + (await r.text()) + ')\\n';
   t.setRangeText(md, t.selectionStart, t.selectionEnd, 'end'); t.focus();
-  msg.textContent = 'Imatge afegida. Edita la descripció.'; ev.target.value = '';
+  msg.textContent = 'Imatge afegida. Edita el peu de foto (el text entre [ ]): es mostrarà sota la imatge.'; ev.target.value = '';
 });
 </script>"""
 
