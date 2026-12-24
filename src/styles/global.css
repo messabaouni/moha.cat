@@ -59,6 +59,15 @@ body {
 /* Headings */
 h1 { font-size: 1.875rem; font-weight: 700; letter-spacing: -.02em; line-height: 1.2; }
 .accent { color: var(--accent); }
+.banner { margin: 0 0 28px; }
+.banner img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 1; object-fit: cover; border-radius: 6px; }
+.banner figcaption { margin-top: 6px; font-size: .75rem; color: var(--faint); }
+.banner figcaption a { color: inherit; }
+@media (prefers-color-scheme: dark) { .banner img { filter: brightness(.85) contrast(1.05); } }
+.title-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 18px; }
+.social { display: flex; gap: 4px; }
+.social a { display: inline-flex; padding: 6px; border-radius: 6px; color: var(--faint); }
+.social a:hover { background: var(--hover); color: var(--ink); }
 .site-footer { margin-top: 64px; color: var(--faint); font-size: .875rem; }
 h2 {
   margin-bottom: 12px;
