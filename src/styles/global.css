@@ -170,3 +170,5 @@ article .lead { margin-top: 16px; }
   body { padding: 32px 20px 80px; }
   .site-nav { margin-bottom: 36px; }
 }
+
+.prose > p:first-child > img { margin-top: 0; aspect-ratio: 3 / 2; object-fit: cover; }
