@@ -7,11 +7,12 @@ Obre http://127.0.0.1:8765 al navegador. No cal cap dependència externa.
 
 import html
 import json
+import logging
 import re
 import subprocess
 import unicodedata
 import webbrowser
-from datetime import date, datetime
+from datetime import date, datetime, timezone
 from email.parser import BytesParser
 from email.policy import HTTP
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -59,6 +60,18 @@ def read_post(path):
                 except json.JSONDecodeError:
                     meta[key] = value.strip('"')
     return meta, body
+
+
+def post_sort_date(path: Path, value: str) -> datetime:
+    if value:
+        iso_date = value[:-1] + "+00:00" if value.endswith("Z") else value
+        try:
+            parsed = datetime.fromisoformat(iso_date)
+        except ValueError:
+            logging.warning("Data no vàlida a %s: %r", path, value)
+        else:
+            return parsed if parsed.tzinfo is not None else parsed.replace(tzinfo=timezone.utc)
+    return datetime.min.replace(tzinfo=timezone.utc)
 
 
 def write_post(path, meta, body):
@@ -201,13 +214,14 @@ def markdown_reference_html():
 def index_page(msg=None, ok=True):
     out = ['<p><a href="/edit">+ Nou contingut</a></p>', note_form_html()]
     for section, label in SECTIONS.items():
-        posts = sorted(
+        paths = sorted(
             [*(CONTENT / section).glob("*.md"), *(DRAFTS / section).glob("*.md")],
             key=lambda p: p.stem,
         )
+        posts = [(p, *read_post(p)) for p in paths]
+        posts.sort(key=lambda post: post_sort_date(post[0], str(post[1]["date"])), reverse=True)
         items = []
-        for p in posts:
-            meta, text = read_post(p)
+        for p, meta, text in posts:
             if section == "miscellania":
                 meta["title"] = f"{str(meta['date'])[:16].replace('T', ' ')} — {note_excerpt(text)}"
             tag = ' <span class="tag">esborrany</span>' if meta["draft"] else ""

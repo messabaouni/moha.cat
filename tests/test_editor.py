@@ -72,6 +72,39 @@ class BookCoverTests(unittest.TestCase):
         self.assertNotIn("author:", contents)
         self.assertNotIn("year:", contents)
 
+    def test_index_lists_newest_entries_first_in_each_section(self):
+        for section in editor.SECTIONS:
+            with self.subTest(section=section):
+                for slug, date, draft in (
+                    ("a-antiga", "2026-11-25", False),
+                    ("b-sense-data", "", True),
+                    ("c-recent", "2026-12-25", True),
+                    ("d-recent", "2026-12-25", False),
+                ):
+                    meta = editor.default_meta(title=slug, date=date, draft=draft)
+                    editor.save_post(section, slug, meta, "Text")
+
+        status, page = self.request("GET", "/")
+        self.assertEqual(status, 200)
+        for section in editor.SECTIONS:
+            with self.subTest(section=section):
+                links = [
+                    page.index(f"/edit?section={section}&slug={slug}")
+                    for slug in ("c-recent", "d-recent", "a-antiga", "b-sense-data")
+                ]
+                self.assertEqual(links, sorted(links))
+
+    def test_index_orders_notes_with_different_time_zones(self):
+        for slug, date in (
+            ("a-anterior", "2026-12-25T00:30+01:00"),
+            ("b-posterior", "2026-12-24T23:45:00.123Z"),
+        ):
+            editor.save_post("miscellania", slug, editor.default_meta(date=date), "Nota")
+
+        status, page = self.request("GET", "/")
+        self.assertEqual(status, 200)
+        self.assertLess(page.index("slug=b-posterior"), page.index("slug=a-anterior"))
+
     def test_unsupported_upload_is_rejected(self):
         multipart = (
             b'--boundary\r\nContent-Disposition: form-data; name="image"; '
